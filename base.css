@@ -248,3 +248,9 @@ html[data-theme="evening"] .perk-bg img{opacity:.24}
 .foot-grid{grid-template-columns:1.9fr 1fr 1.1fr}
 .foot-brand p{max-width:52ch}
 .foot-legal{margin-top:16px;padding-top:10px}
+
+/* 2026-12-20 (owner): property address suggestions under the field. */
+.addr-wrap{position:relative}
+.addr-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;margin:0;padding:6px;list-style:none;background:#FFFFFF;color:#1B2A20;border:1px solid rgba(27,42,32,.14);border-radius:14px;box-shadow:0 18px 40px -18px rgba(18,37,26,.45);max-height:280px;overflow:auto;text-align:left}
+.addr-list li{padding:10px 12px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.35}
+.addr-list li:hover,.addr-list li.on{background:#EEF3EC}

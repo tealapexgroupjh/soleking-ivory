@@ -29,15 +29,39 @@
   [].slice.call(document.querySelectorAll('form.offer-form')).forEach(function(f){
     var tel=f.querySelector('input[name=phone]'),mail=f.querySelector('input[name=email]'),dl=mail&&mail.getAttribute('list')?document.getElementById(mail.getAttribute('list')):null,err=f.querySelector('.form-err'),btn=f.querySelector('button[type=submit]');
     if(tel)tel.addEventListener('blur',function(){tel.value=fmtPhone(tel.value)});
-    /* 2026-12-20 (owner): the property address suggests real addresses as the seller types (Photon, OpenStreetMap
-       data, no key, limited to New Jersey and Pennsylvania). If the lookup fails, the field still works by hand. */
-    var ad=f.querySelector('input[name=address]'),adl=ad&&ad.getAttribute('list')?document.getElementById(ad.getAttribute('list')):null,at=0,aq='';
-    if(ad&&adl&&window.fetch)ad.addEventListener('input',function(){clearTimeout(at);var q=ad.value.trim();if(q.length<4||q===aq)return;at=setTimeout(function(){aq=q;
-      fetch('https://photon.komoot.io/api/?limit=6&lang=en&bbox=-80.6,38.9,-73.8,42.3&q='+encodeURIComponent(q)).then(function(r){return r.ok?r.json():{features:[]}}).then(function(j){
-        if(ad.value.trim()!==q)return;adl.innerHTML='';var seen={};
-        (j.features||[]).forEach(function(x){var p=x.properties||{};if(p.state!=='New Jersey'&&p.state!=='Pennsylvania')return;var st=p.housenumber&&p.street?p.housenumber+' '+p.street:(p.street||p.name);if(!st)return;
-          var line=[st,p.city||p.town||p.village||p.district,(p.state==='New Jersey'?'NJ':'PA')+(p.postcode?' '+p.postcode:'')].filter(Boolean).join(', ');if(seen[line])return;seen[line]=1;
-          var o=document.createElement('option');o.value=line;adl.appendChild(o)})}).catch(function(){})},280)});
+    /* 2026-12-20 (owner): the property address suggests real addresses as the seller types, in a list under the
+       field. Source: Photon (OpenStreetMap data, no key), streets and houses in New Jersey and Pennsylvania only,
+       nearest Newark first. A typed house number is kept on a street match. If the lookup fails, the field still
+       works by hand. */
+    var ad=f.querySelector('input[name=address]'),at=0,aq='',box=null,items=[],hi=-1;
+    if(ad&&window.fetch){
+      ad.removeAttribute('list');ad.setAttribute('autocomplete','off');ad.setAttribute('aria-autocomplete','list');
+      var wrap=document.createElement('div');wrap.className='addr-wrap';ad.parentNode.insertBefore(wrap,ad);wrap.appendChild(ad);
+      box=document.createElement('ul');box.className='addr-list';box.setAttribute('role','listbox');box.id=(ad.id||'addr')+'-list';box.hidden=true;wrap.appendChild(box);
+      ad.setAttribute('aria-controls',box.id);
+      var close=function(){box.hidden=true;hi=-1;ad.setAttribute('aria-expanded','false')};
+      var pick=function(i){if(items[i]){ad.value=items[i];aq=ad.value.trim();}close()};
+      var show=function(list){items=list;box.innerHTML='';hi=-1;if(!list.length){close();return}
+        list.forEach(function(line,i){var li=document.createElement('li');li.setAttribute('role','option');li.id=box.id+'-'+i;li.textContent=line;
+          li.addEventListener('mousedown',function(e){e.preventDefault();pick(i)});box.appendChild(li)});box.hidden=false;ad.setAttribute('aria-expanded','true')};
+      var mark=function(){[].slice.call(box.children).forEach(function(li,i){li.classList.toggle('on',i===hi)});if(hi>=0)ad.setAttribute('aria-activedescendant',box.id+'-'+hi);else ad.removeAttribute('aria-activedescendant')};
+      ad.addEventListener('keydown',function(e){if(box.hidden)return;
+        if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(items.length-1,hi+1);mark()}
+        else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1);mark()}
+        else if(e.key==='Enter'&&hi>=0){e.preventDefault();pick(hi)}
+        else if(e.key==='Escape')close()});
+      ad.addEventListener('blur',function(){setTimeout(close,120)});
+      ad.addEventListener('input',function(){clearTimeout(at);var q=ad.value.trim();if(q.length<3){close();return}if(q===aq)return;at=setTimeout(function(){aq=q;
+        var num=(q.match(/^\s*(\d+[A-Za-z]?)\s+/)||[])[1]||'';
+        fetch('https://photon.komoot.io/api/?limit=15&lang=en&lat=40.73&lon=-74.17&layer=street&layer=house&bbox=-80.6,38.9,-73.8,42.3&q='+encodeURIComponent(q)).then(function(r){return r.ok?r.json():{features:[]}}).then(function(j){
+          if(ad.value.trim()!==q)return;var seen={},out=[];
+          (j.features||[]).forEach(function(x){var p=x.properties||{};if(p.state!=='New Jersey'&&p.state!=='Pennsylvania')return;
+            var street=p.street||(p.type==='street'?p.name:'');if(!street)return;var hn=p.housenumber||'';
+            if(hn&&num&&hn!==num)return;if(!hn)hn=num;
+            var line=[(hn?hn+' ':'')+street,p.city||p.town||p.village||p.district||p.county,(p.state==='New Jersey'?'NJ':'PA')+(p.postcode?' '+p.postcode:'')].filter(Boolean).join(', ');
+            if(seen[line]||out.length>=6)return;seen[line]=1;out.push(line)});
+          show(out)}).catch(function(){})},250)});
+    }
     if(mail&&dl)mail.addEventListener('input',function(){var v=mail.value,i=v.indexOf('@');dl.innerHTML='';if(i<1)return;var u=v.slice(0,i),h=v.slice(i+1).toLowerCase();DOMAINS.filter(function(d){return d.indexOf(h)===0&&d!==h}).slice(0,5).forEach(function(d){var o=document.createElement('option');o.value=u+'@'+d;dl.appendChild(o)})});
     function fail(msg,el){if(err){err.textContent=msg;err.hidden=false}if(el){el.setAttribute('aria-invalid','true');el.focus()}}
     f.addEventListener('submit',function(ev){
