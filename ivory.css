@@ -66,34 +66,33 @@ body{--bg:#F7F2E8;--surface:#FFFFFF;--action:#1E3A26}
 .hero-panel .hero-actions{flex-wrap:nowrap}
 .hero-panel .hero-actions .btn{padding:8px 12px;font-size:12.5px;white-space:nowrap}
 @media (max-width:420px){.hero-panel .hero-actions{flex-wrap:wrap}}
-/* 2026-12-20 night (owner approved concept): text on the photo, Javon on the right.
-   The house is softly blurred under a deep green wash; nothing is boxed. */
-.hero-javon{min-height:clamp(600px,82vh,860px);padding:0;align-items:stretch;overflow:hidden;background:#0F2A1B}
-.hero-javon .photo-bg img{filter:blur(6px) saturate(.85);transform:scale(1.08);animation:none}
-.hero-javon .photo-bg::after{content:"";position:absolute;inset:0;background:rgba(24,70,42,.42);mix-blend-mode:multiply;pointer-events:none}
-.hero-javon::before{background:linear-gradient(90deg,rgba(11,34,21,.92) 0%,rgba(11,34,21,.74) 38%,rgba(11,34,21,.28) 68%,rgba(11,34,21,.18) 100%)}
-.hero-javon .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;gap:clamp(16px,3vw,48px);width:100%;min-height:inherit}
-.hero-copy{align-self:center;padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,72px) clamp(20px,2.4vw,34px);border-left:4px solid #D4AF37;color:#fff}
-.hero-eyebrow{margin:0 0 18px;font-family:var(--display);font-weight:800;font-size:clamp(12px,1vw,15px);letter-spacing:.18em;text-transform:uppercase;color:#E3C25A}
-.hero-copy h1{margin:0 0 22px;color:#fff;font-weight:800;font-size:clamp(40px,5.4vw,82px);line-height:1.02;letter-spacing:-.035em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.hero-tag{margin:0 0 12px;font-family:var(--display);font-weight:800;font-size:clamp(15px,1.5vw,22px);letter-spacing:.2em;text-transform:uppercase;color:#E3C25A}
-.hero-tag span{margin:0 .35em}
-.hero-sub{margin:0 0 34px;font-size:clamp(16px,1.45vw,21px);color:rgba(255,255,255,.92);max-width:42ch}
-.hero-javon .hero-actions{display:flex;flex-wrap:wrap;gap:16px}
-.hero-btn-gold,.hero-btn-ghost{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:12px;font-weight:700;font-size:clamp(16px,1.35vw,20px);white-space:nowrap}
-.hero-btn-gold{background:linear-gradient(180deg,#E7C454,#C99D2C);color:#14301E;box-shadow:0 10px 28px rgba(0,0,0,.28)}
-.hero-btn-gold:hover{filter:brightness(1.06)}
-.hero-btn-ghost{border:2px solid rgba(255,255,255,.9);color:#fff;background:rgba(255,255,255,.04)}
-.hero-btn-ghost:hover{background:rgba(255,255,255,.12)}
-.hero-serving{display:flex;align-items:center;gap:16px;margin:clamp(40px,6vw,88px) 0 0 calc(-1 * clamp(20px,2.4vw,34px) - 4px);font-style:italic;letter-spacing:.06em;font-size:clamp(14px,1.15vw,17px);color:rgba(255,255,255,.9)}
-.hero-serving::before{content:"";width:56px;height:2px;background:#D4AF37;flex:none}
-.hero-figure{margin:0;align-self:end;display:flex;justify-content:center;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
-.hero-figure img{display:block;width:auto;height:min(780px,78vh);max-width:100%;object-fit:contain;object-position:bottom}
-@media (max-width:900px){
-  .hero-javon .hero-grid{grid-template-columns:1fr;gap:0}
-  .hero-javon::before{background:linear-gradient(180deg,rgba(11,34,21,.9) 0%,rgba(11,34,21,.7) 60%,rgba(11,34,21,.5) 100%)}
-  .hero-copy{padding:40px 18px 8px 18px}
-  .hero-serving{margin-top:28px}
-  .hero-figure img{height:auto;width:min(86vw,420px)}
-  .hero-btn-gold,.hero-btn-ghost{padding:0 22px}
+/* 2026-12-20 late (owner): Concept 04 "Signature Frame" hero, supplied as finished artwork by the owner.
+   On desktop the lettering lives in the artwork and the HTML copy is read by screen readers and search;
+   invisible links sit exactly over the two painted buttons. On phones the copy renders as real text above Javon. */
+.soleking-hero{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1672/837;width:100%;background:#092b1d;color:#fff}
+.soleking-hero .hero-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.soleking-hero .hero-art img{position:absolute;right:0;bottom:0;display:block;width:100%;height:100%;object-fit:fill}
+.soleking-hero .hero-copy{position:absolute;inset:0}
+.soleking-hero .hero-copy h1,.soleking-hero .tagline,.soleking-hero .description,.soleking-hero .service-area,.soleking-hero .hero-actions a span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.soleking-hero .hero-actions a{position:absolute;display:block;border-radius:1.5vw;cursor:pointer;text-decoration:none;outline-offset:4px}
+.soleking-hero .hero-actions a:focus-visible{outline:3px solid #fff}
+.soleking-hero .hero-actions .offer{left:7.95%;top:62%;width:20.8%;height:9.45%}
+.soleking-hero .hero-actions .call{left:30.4%;top:62%;width:21.7%;height:9.45%}
+@media(max-width:760px){
+ .soleking-hero{aspect-ratio:auto;display:flex;flex-direction:column;border-top:2px solid #d7ac38;background:linear-gradient(145deg,#0d3826,#08271a)}
+ .soleking-hero .hero-art{position:relative;order:2;inset:auto;width:100%;aspect-ratio:654/837}
+ .soleking-hero .hero-art img{width:255.66%;max-width:none;height:auto;object-fit:contain}
+ .soleking-hero .hero-copy{position:relative;order:1;inset:auto;padding:33px 23px 27px 34px}
+ .soleking-hero .hero-copy::before{content:"";position:absolute;left:16px;top:33px;width:3px;height:55%;background:linear-gradient(#ffd157,rgba(230,180,52,0))}
+ .soleking-hero .hero-copy h1,.soleking-hero .tagline,.soleking-hero .description,.soleking-hero .service-area,.soleking-hero .hero-actions a span{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;border:0}
+ .soleking-hero .hero-copy h1{font:700 clamp(35px,8.9vw,68px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:#fcfaf4}
+ .soleking-hero .hero-copy h1 span{display:block}
+ .soleking-hero .tagline{font-weight:700;font-size:12px;line-height:1.5;color:#f6c64c;letter-spacing:1.6px;margin-top:19px;text-transform:uppercase}
+ .soleking-hero .description{font-size:16px;line-height:1.45;margin-top:10px;color:#f8f7f2}
+ .soleking-hero .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:23px 0 0}
+ .soleking-hero .hero-actions a{position:static;width:auto!important;height:auto!important;padding:15px 18px;border-radius:13px;text-align:center;display:inline-flex;justify-content:center;align-items:center;min-height:49px;font-size:16px;font-weight:700}
+ .soleking-hero .hero-actions .offer{background:linear-gradient(#f6c548,#d3a22b);color:#092b1d}
+ .soleking-hero .hero-actions .call{border:1.5px solid #fff;color:#fff}
+ .soleking-hero .service-area{font-size:14px;line-height:1.5;font-style:italic;margin-top:24px;color:#f8f7f2}
+ .soleking-hero .service-area::before{content:"";display:inline-block;vertical-align:middle;background:#e8bb42;width:28px;height:2px;margin-right:9px}
 }
