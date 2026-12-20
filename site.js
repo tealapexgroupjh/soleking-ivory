@@ -30,9 +30,10 @@
     var tel=f.querySelector('input[name=phone]'),mail=f.querySelector('input[name=email]'),dl=mail&&mail.getAttribute('list')?document.getElementById(mail.getAttribute('list')):null,err=f.querySelector('.form-err'),btn=f.querySelector('button[type=submit]');
     if(tel)tel.addEventListener('blur',function(){tel.value=fmtPhone(tel.value)});
     /* 2026-12-20 (owner): the property address suggests real addresses as the seller types, in a list under the
-       field. Source: Photon (OpenStreetMap data, no key), streets and houses in New Jersey and Pennsylvania only,
-       nearest Newark first. A typed house number is kept on a street match. If the lookup fails, the field still
+       field. Source: Photon (OpenStreetMap data, no key), streets and houses anywhere in the United States
+       (2026-12-20: national, he buys everywhere), nearest Newark first when names tie. A typed house number is kept on a street match. If the lookup fails, the field still
        works by hand. */
+    var US={'Alabama':'AL','Alaska':'AK','Arizona':'AZ','Arkansas':'AR','California':'CA','Colorado':'CO','Connecticut':'CT','Delaware':'DE','District of Columbia':'DC','Florida':'FL','Georgia':'GA','Hawaii':'HI','Idaho':'ID','Illinois':'IL','Indiana':'IN','Iowa':'IA','Kansas':'KS','Kentucky':'KY','Louisiana':'LA','Maine':'ME','Maryland':'MD','Massachusetts':'MA','Michigan':'MI','Minnesota':'MN','Mississippi':'MS','Missouri':'MO','Montana':'MT','Nebraska':'NE','Nevada':'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND','Ohio':'OH','Oklahoma':'OK','Oregon':'OR','Pennsylvania':'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD','Tennessee':'TN','Texas':'TX','Utah':'UT','Vermont':'VT','Virginia':'VA','Washington':'WA','West Virginia':'WV','Wisconsin':'WI','Wyoming':'WY','Puerto Rico':'PR'};
     var ad=f.querySelector('input[name=address]'),at=0,aq='',box=null,items=[],hi=-1;
     if(ad&&window.fetch){
       ad.removeAttribute('list');ad.setAttribute('autocomplete','off');ad.setAttribute('aria-autocomplete','list');
@@ -53,12 +54,12 @@
       ad.addEventListener('blur',function(){setTimeout(close,120)});
       ad.addEventListener('input',function(){clearTimeout(at);var q=ad.value.trim();if(q.length<3){close();return}if(q===aq)return;at=setTimeout(function(){aq=q;
         var num=(q.match(/^\s*(\d+[A-Za-z]?)\s+/)||[])[1]||'';
-        fetch('https://photon.komoot.io/api/?limit=15&lang=en&lat=40.73&lon=-74.17&layer=street&layer=house&bbox=-80.6,38.9,-73.8,42.3&q='+encodeURIComponent(q)).then(function(r){return r.ok?r.json():{features:[]}}).then(function(j){
+        fetch('https://photon.komoot.io/api/?limit=30&lang=en&lat=40.73&lon=-74.17&location_bias_scale=0.3&layer=street&layer=house&q='+encodeURIComponent(q.replace(/\b(st|ave|av|blvd|dr|rd|ln|ct|cir|pl|pkwy|hwy|ter|trl)\b\.?/gi,function(m){return {st:'street',ave:'avenue',av:'avenue',blvd:'boulevard',dr:'drive',rd:'road',ln:'lane',ct:'court',cir:'circle',pl:'place',pkwy:'parkway',hwy:'highway',ter:'terrace',trl:'trail'}[m.replace('.','').toLowerCase()]}))).then(function(r){return r.ok?r.json():{features:[]}}).then(function(j){
           if(ad.value.trim()!==q)return;var seen={},out=[];
-          (j.features||[]).forEach(function(x){var p=x.properties||{};if(p.state!=='New Jersey'&&p.state!=='Pennsylvania')return;
+          (j.features||[]).forEach(function(x){var p=x.properties||{};if(p.countrycode!=='US'||!p.state)return;
             var street=p.street||(p.type==='street'?p.name:'');if(!street)return;var hn=p.housenumber||'';
-            if(hn&&num&&hn!==num)return;if(!hn)hn=num;
-            var line=[(hn?hn+' ':'')+street,p.city||p.town||p.village||p.district||p.county,(p.state==='New Jersey'?'NJ':'PA')+(p.postcode?' '+p.postcode:'')].filter(Boolean).join(', ');
+            if(num)hn=num;
+            var line=[(hn?hn+' ':'')+street,p.city||p.town||p.village||p.district||p.county,(US[p.state]||p.state)+(p.postcode?' '+p.postcode:'')].filter(Boolean).join(', ');
             if(seen[line]||out.length>=6)return;seen[line]=1;out.push(line)});
           show(out)}).catch(function(){})},250)});
     }
