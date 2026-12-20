@@ -75,7 +75,7 @@
       if(mail&&!okMail(mail.value.trim()))return fail('That email address looks incomplete. Please check it, for example name@gmail.com.',mail);
       var data={};new FormData(f).forEach(function(v,k){data[k]=typeof v==='string'?v.trim():v});data.page=location.pathname;
       var done=function(){f.classList.add('sent');var d=f.querySelector('.form-done');if(d){d.setAttribute('tabindex','-1');d.focus()}};
-      if(!endpoint){done();return}
+      if(!endpoint){return fail('Online requests open soon. Please call '+((document.querySelector('a[href^="tel:"]')||{}).textContent||'Javon')+' and I will take your details by phone.')}
       if(endpoint.indexOf('mailto:')===0){var lines=[];Object.keys(data).forEach(function(k){if(k!=='page'&&k.indexOf('cf-')!==0&&k!=='website'&&data[k])lines.push(k.replace(/_/g,' ')+': '+data[k])});location.href=endpoint+'?subject='+encodeURIComponent('Cash offer request: '+(data.address||''))+'&body='+encodeURIComponent(lines.join('\n'));done();return}
       btn.disabled=true;btn.textContent='Sending';
       fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
