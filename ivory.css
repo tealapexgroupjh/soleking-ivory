@@ -1,0 +1,68 @@
+/* Ivory: daylight editorial, cream pages, hunter type and buttons, a full bleed northeastern colonial across the header. */
+body{--bg:#F7F2E8;--surface:#FFFFFF;--action:#1E3A26}
+.hero{position:relative;isolation:isolate;min-height:600px;display:flex;align-items:flex-end;padding:0}
+.hero .photo-bg{z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,37,26,.05) 30%,rgba(18,37,26,.55) 100%)}
+.hero-panel{background:rgba(251,248,240,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px 20px 0 0;padding:clamp(28px,4vw,48px);max-width:820px;margin-top:220px;box-shadow:0 -20px 50px -30px rgba(18,37,26,.5)}
+.hero-panel h1{color:var(--hunter-800)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.hero-actions .btn-line{color:var(--hunter-800)}
+.offer-strip{background:#FBF8F0;border-bottom:1px solid var(--line)}
+.offer-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+@media (max-width:900px){.offer-layout{grid-template-columns:1fr}}
+.offer-layout .form-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow);border-top:4px solid var(--hunter-700)}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:linear-gradient(90deg,var(--gold-500),var(--hunter-600))}
+@media (max-width:820px){.timeline{grid-template-columns:1fr}.timeline::before{left:22px;right:auto;top:0;bottom:0;width:2px;height:auto}}
+.tstep{position:relative;padding-top:68px}
+@media (max-width:820px){.tstep{padding:0 0 0 70px}}
+.tstep .dot{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--hunter-800);color:var(--gold-400);display:grid;place-items:center;font:800 18px var(--display);box-shadow:0 0 0 6px var(--bg)}
+.perk-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:30px}
+@media (max-width:760px){.perk-rows{grid-template-columns:1fr}}
+.perk-row{padding:24px 0;border-top:1px solid var(--line)}
+.perk-row h3{color:var(--hunter-800)}
+.wide-photo{position:relative;height:clamp(260px,38vw,460px);overflow:hidden}
+.wide-photo img{width:100%;height:100%;object-fit:cover;animation:drift 36s ease-in-out infinite alternate}
+.meet{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+@media (max-width:860px){.meet{grid-template-columns:1fr}.meet .portrait{max-width:420px;order:-1}}
+.quote{font:700 clamp(22px,2.4vw,30px)/1.35 var(--display);color:var(--hunter-800);border-left:4px solid var(--gold-500);padding-left:22px;margin:0 0 24px}
+.sign{font:700 17px var(--display);color:var(--gold-700)}
+.seller-wrap{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
+.seller{flex:1 1 260px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.seller h3{font-size:18px;color:var(--hunter-800)}
+.seller p{font-size:15px;color:var(--muted);margin:0}
+.reviews-band{background:var(--hunter-800);color:#F7F3E6;--ghost-line:rgba(232,210,122,.35)}
+.reviews-band .eyebrow{color:var(--gold-300)}
+.reviews-band p{color:#D9E1D4}
+.closing{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+@media (max-width:900px){.closing{grid-template-columns:1fr}}
+
+/* 2026-12-20 (owner): the hero card at three fifths of its size, floating with space below it, every corner rounded. */
+.hero{padding-bottom:clamp(28px,5vw,56px)}
+.hero-panel{max-width:560px;padding:clamp(20px,2.6vw,30px);border-radius:18px;margin-top:200px;box-shadow:0 24px 50px -28px rgba(18,37,26,.55)}
+.hero-panel h1{font-size:clamp(22px,2.8vw,32px);line-height:1.18}
+.hero-panel .lead{font-size:clamp(14.5px,1.15vw,16px)}
+.hero-panel .hero-actions{margin-top:16px;gap:10px}
+
+/* 2026-12-20 (owner): the three step comic strip in place of the moving wreath photo. */
+.comic-band{padding-top:clamp(40px,6vw,72px)}
+.comic{margin:22px 0 0;background:#F1F6FA;border-radius:22px;padding:clamp(16px,3vw,32px) clamp(14px,3vw,36px) clamp(18px,3vw,30px);box-shadow:0 1px 2px rgba(18,37,26,.06),0 18px 40px -30px rgba(18,37,26,.45)}
+.comic img{display:block;width:100%;height:auto;border-radius:12px}
+.comic-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}
+.comic-steps li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;color:#1E2A20}
+.comic-steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold-500,#C9A227);color:#12251A;font:800 18px/1 var(--display,inherit)}
+.comic-steps strong{display:block;font-size:16.5px;margin:6px 0 2px;color:#12251A}
+.comic-steps span{font-size:14px;line-height:1.45;color:#4A5A4E}
+.comic-steps .step-pic{display:none}
+@media (max-width:720px){.comic>img{display:none}.comic-steps{grid-template-columns:1fr;margin-top:0;gap:22px}.comic-steps .step-pic{display:block;grid-column:1 / -1;width:100%;max-width:340px;height:auto;margin:0 auto 4px;border-radius:12px}}
+/* 2026-12-20 evening (owner): the hero card a further two fifths smaller. */
+.hero-panel{max-width:340px;padding:clamp(16px,1.8vw,22px);border-radius:16px}
+.hero-panel .eyebrow{font-size:11px;margin-bottom:6px}
+.hero-panel h1{font-size:clamp(18px,1.9vw,22px);line-height:1.2}
+.hero-panel .lead{font-size:13.5px;line-height:1.5;margin-top:8px}
+.hero-panel .hero-actions{margin-top:12px;gap:8px}
+.hero-panel .hero-actions .btn{padding:9px 14px;font-size:13.5px}
+.hero-panel{max-width:360px}
+.hero-panel .hero-actions{flex-wrap:nowrap}
+.hero-panel .hero-actions .btn{padding:8px 12px;font-size:12.5px;white-space:nowrap}
+@media (max-width:420px){.hero-panel .hero-actions{flex-wrap:wrap}}
