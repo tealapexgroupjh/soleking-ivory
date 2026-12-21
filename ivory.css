@@ -72,11 +72,10 @@ body{--bg:#F7F2E8;--surface:#FFFFFF;--action:#1E3A26}
 .soleking-hero{position:relative;isolation:isolate;overflow:hidden;width:100%;background:#092b1d;color:#fff}
 /* the frame keeps the artwork's proportions but never taller than the screen allows, so the next section peeks in;
    wider screens see a softened copy of the same artwork on either side instead of an upscaled, blurry one */
-.soleking-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 50% 50%,#173d2a 0%,#0c2c1d 55%,#071f14 100%)}
-.hero-frame{position:relative;margin:0 auto;aspect-ratio:1672/834;width:min(100%,calc((100svh - 210px) * 1672 / 834),1240px)}
+.soleking-hero{background:#0c2c1d url("media/hero-concept04-wide.jpg") center/auto 100% no-repeat}
+.hero-frame{position:relative;margin:0 auto;aspect-ratio:1672/834;width:min(100%,calc((100svh - 170px) * 1672 / 834),1440px)}
 @media (min-width:761px){.hero-frame{min-width:min(100%,900px)}}
-.hero-frame .hero-art img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-@media (min-width:761px) and (max-aspect-ratio:2/1){.hero-frame .hero-art img{-webkit-mask-image:none;mask-image:none}}
+.hero-frame .hero-art img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .soleking-hero .hero-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .soleking-hero .hero-art img{position:absolute;right:0;bottom:0;display:block;width:100%;height:100%;object-fit:fill}
 .soleking-hero .hero-copy{position:absolute;inset:0}
@@ -89,7 +88,7 @@ body{--bg:#F7F2E8;--surface:#FFFFFF;--action:#1E3A26}
 .soleking-hero .hero-actions :is(.offer,.call){height:max(9.45%,44px);top:calc(66.6% - max(4.725%,22px))}
 @media(max-width:760px){
  .soleking-hero{border-top:2px solid #d7ac38;background:linear-gradient(145deg,#0d3826,#08271a)}
- .soleking-hero::before{display:none}
+ .soleking-hero{background:linear-gradient(145deg,#0d3826,#08271a)}
  .hero-frame{aspect-ratio:auto;width:100%;min-width:0;display:flex;flex-direction:column}
  .hero-frame .hero-art img{-webkit-mask-image:none;mask-image:none}
  .soleking-hero .hero-art{position:relative;order:2;inset:auto;width:100%;aspect-ratio:654/837}
