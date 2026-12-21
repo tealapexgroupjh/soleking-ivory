@@ -69,7 +69,7 @@ body{--bg:#F7F2E8;--surface:#FFFFFF;--action:#1E3A26}
 /* 2026-12-20 late (owner): Concept 04 "Signature Frame" hero, supplied as finished artwork by the owner.
    On desktop the lettering lives in the artwork and the HTML copy is read by screen readers and search;
    invisible links sit exactly over the two painted buttons. On phones the copy renders as real text above Javon. */
-.soleking-hero{position:relative;isolation:isolate;overflow:hidden;width:100%;background:#092b1d;color:#fff}
+.soleking-hero{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:0;background:#092b1d;color:#fff}
 /* the frame keeps the artwork's proportions but never taller than the screen allows, so the next section peeks in;
    wider screens see a softened copy of the same artwork on either side instead of an upscaled, blurry one */
 .soleking-hero{background:#0c2c1d url("media/hero-concept04-wide.jpg") center/auto 100% no-repeat}
